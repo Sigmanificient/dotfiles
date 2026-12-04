@@ -37,7 +37,12 @@
       offload.enable = true;
     };
 
-    package = config.boot.kernelPackages.nvidiaPackages.production;
+    package = config.boot.kernelPackages.nvidiaPackages.production.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        patchelf --add-rpath "$out/lib" \
+          "$bin/lib/xorg/modules/drivers/nvidia_drv.so"
+      '';
+    });
   };
 
   services.sshd.enable = true;
