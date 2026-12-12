@@ -89,7 +89,6 @@
       enableSSHSupport = true;
     };
 
-    thunderbird.enable = true;
     zsh.enable = true;
 
     nix-ld = {
