@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   dconf = {
     enable = true;
@@ -20,6 +20,8 @@
         variant = "mocha";
       };
     };
+
+    gtk4.theme = config.gtk.theme;
 
     cursorTheme = {
       name = "Catppuccin-Macchiato-Dark";
