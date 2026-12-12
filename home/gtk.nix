@@ -22,11 +22,6 @@
     };
 
     gtk4.theme = config.gtk.theme;
-
-    cursorTheme = {
-      name = "Catppuccin-Macchiato-Dark";
-      package = pkgs.catppuccin-cursors.macchiatoDark;
-    };
   };
 
   home.packages = with pkgs; [
