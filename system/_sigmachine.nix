@@ -8,8 +8,6 @@
     stateVersion = "24.05";
   };
 
-  virtualisation.docker.enable = true;
-
   hardware.bluetooth.enable = true;
   hardware.graphics = {
     enable = true;
@@ -47,7 +45,6 @@
 
   services.sshd.enable = true;
 
-} // {
   services.tlp = {
     enable = true;
     settings = {
@@ -80,15 +77,15 @@
     };
   };
 
-  virtualisation = {
-    docker.enable = true;
-    libvirtd.enable = true;
-  };
-} // {
   networking.firewall.checkReversePath = "loose";
 
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "client";
+  };
+
+  virtualisation = {
+    docker.enable = true;
+    libvirtd.enable = true;
   };
 }
