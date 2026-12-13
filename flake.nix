@@ -10,7 +10,7 @@
       type = "github";
       owner = "catppuccin";
       repo = "nix";
-      ref = "v26.05";
+      ref = "v26.11";
 
       inputs.nixpkgs.follows = "nixpkgs";
     };
