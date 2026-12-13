@@ -1,6 +1,7 @@
 { username, pkgs, qtile, ... }:
 {
   imports = [
+    ./strip-defaults.nix
     ./polkit.nix
   ];
 
@@ -82,7 +83,6 @@
   };
 
   programs = {
-    command-not-found.enable = false;
     dconf.enable = true;
 
     gnupg.agent = {
@@ -191,7 +191,6 @@
     shells = [ pkgs.zsh ];
     systemPackages = with pkgs; [
       alsa-utils
-      modemmanager
       networkmanagerapplet
       playerctl
 
