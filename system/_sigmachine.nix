@@ -47,6 +47,14 @@
 
   services.tlp = {
     enable = true;
+
+    # TODO: this should be no longer required
+    # after https://github.com/NixOS/nixpkgs/pull/601834 is propagated
+    package = pkgs.tlp.override {
+      enableRDW = config.networking.networkmanager.enable; # keep the module's default
+      inherit (config.boot.kernelPackages) x86_energy_perf_policy;
+    };
+
     settings = {
       USB_AUTOSUSPEND = 0;
 
