@@ -1,8 +1,8 @@
-{ pkgs-stable, ... }:
+{ pkgs, ... }:
 {
   services.flameshot = {
     enable = true;
-    package = pkgs-stable.flameshot;
+    package = pkgs.flameshot;
     settings = {
       General = {
         uiColor = "#1435c7";

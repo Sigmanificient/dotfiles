@@ -4,8 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
-
     catppuccin = {
       type = "github";
       owner = "catppuccin";
@@ -39,7 +37,6 @@
   outputs =
     { self
     , nixpkgs
-    , nixpkgs-stable
     , home-manager
     , nixos-hardware
     , pre-commit-hooks
@@ -58,8 +55,6 @@
         config.allowUnfree = true;
       });
 
-      pkgs-stable = import nixpkgs-stable { inherit system; };
-
       home-manager-config = home-base: {
         home-manager = {
           useGlobalPkgs = true;
@@ -71,7 +66,7 @@
           ];
 
           extraSpecialArgs = {
-            inherit catppuccin username system pkgs-stable;
+            inherit catppuccin username system;
 
             spicePkgs = spicetify-nix.legacyPackages.${system};
           };
