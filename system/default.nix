@@ -42,7 +42,7 @@
         "nix-command"
       ];
       trusted-users = [ "root" "@wheel" ];
-      keep-outputs = true;
+      keep-outputs = false;
       keep-derivations = true;
       auto-optimise-store = true;
     };
